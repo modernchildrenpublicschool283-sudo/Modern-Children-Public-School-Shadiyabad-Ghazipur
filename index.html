@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Children Public School | Shadiyabad Gazipur</title>
+  <meta name="description" content="Modern Children Public School, Shadiyabad Gazipur. Affordable quality education with caring teachers, disciplined learning, and a bright future for every child." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-soft: #eef6ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #15803d;
+      --primary-dark: #166534;
+      --secondary: #2563eb;
+      --accent: #f59e0b;
+      --white: #ffffff;
+      --border: rgba(15, 23, 42, 0.08);
+      --shadow: 0 18px 45px rgba(15, 23, 42, 0.10);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f8fbff 0%, #eef7f0 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(92%, var(--max)); margin: 0 auto; }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.9);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      position: relative;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .logo span { color: var(--primary-dark); }
+
+    .logo img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 50%;
+      padding: 4px;
+      border: 1px solid rgba(15,23,42,0.08);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .menu {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .menu a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: 0.25s ease;
+    }
+
+    .menu a:hover { color: var(--primary-dark); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--white);
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary-dark);
+      border: 1px solid rgba(21,128,61,0.2);
+      box-shadow: none;
+    }
+
+    .hero {
+      padding: 80px 0 50px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(30px);
+      z-index: -1;
+    }
+
+    .hero::before {
+      width: 240px;
+      height: 240px;
+      left: -50px;
+      top: 20px;
+      background: rgba(37,99,235,0.12);
+    }
+
+    .hero::after {
+      width: 280px;
+      height: 280px;
+      right: -50px;
+      top: 0;
+      background: rgba(21,128,61,0.14);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(21,128,61,0.1);
+      border: 1px solid rgba(21,128,61,0.15);
+      color: var(--primary-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.2rem, 5vw, 4.3rem);
+      line-height: 1.05;
+      letter-spacing: -1.2px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 650px;
+      margin: 0 0 25px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.78);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, #ffffff, #f4fbff);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-poster {
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 480px;
+      background:
+        linear-gradient(rgba(10, 78, 35, 0.62), rgba(22, 101, 52, 0.62)),
+        url('Modern Children Logo.png') center/200px no-repeat,
+        linear-gradient(135deg, #2563eb, #16a34a 70%);
+      display: flex;
+      align-items: end;
+      padding: 26px;
+      color: white;
+      position: relative;
+    }
+
+    .hero-poster::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .hero-poster-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .hero-poster h3 {
+      font-size: 1.8rem;
+      margin: 0 0 10px;
+    }
+
+    .hero-poster p {
+      margin: 0;
+      color: rgba(255,255,255,0.92);
+    }
+
+    section { padding: 42px 0; }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      color: var(--primary-dark);
+    }
+
+    .section-head p {
+      margin: 0 auto;
+      max-width: 760px;
+      color: var(--muted);
+    }
+
+    .grid-3, .grid-4 {
+      display: grid;
+      gap: 22px;
+    }
+
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 { margin-top: 0; margin-bottom: 10px; color: var(--primary-dark); }
+    .card p { color: var(--muted); margin-bottom: 0; }
+
+    .about,
+    .contact-wrap,
+    .two-col,
+    .admission-wrap,
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1.2fr 0.8fr 0.8fr 1fr;
+      gap: 20px;
+      text-align: left;
+    }
+
+    .about-list, .contact-list, .list-stack {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .about-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: linear-gradient(180deg, #ffffff, #f8fbff);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(21,128,61,0.12);
+      color: var(--primary-dark);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .portfolio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project {
+      min-height: 250px;
+      background: linear-gradient(180deg, rgba(37,99,235,0.08), rgba(21,128,61,0.08));
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      box-shadow: var(--shadow);
+    }
+
+    .project small { color: var(--secondary); font-weight: 700; }
+    .project p { color: var(--muted); margin-bottom: 0; }
+
+    .classes-box {
+      background: linear-gradient(135deg, rgba(21,128,61,0.06), rgba(37,99,235,0.06));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .class-tag {
+      display: inline-block;
+      padding: 10px 16px;
+      margin: 6px;
+      border-radius: 999px;
+      background: white;
+      border: 1px solid rgba(15,23,42,0.08);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .gallery-item {
+      min-height: 190px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(37,99,235,0.15), rgba(21,128,61,0.18));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: end;
+      padding: 16px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .cta {
+      text-align: center;
+      padding: 30px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(21,128,61,0.12), rgba(37,99,235,0.12));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .slider {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: white;
+    }
+
+    .slides {
+      display: flex;
+      width: 300%;
+      animation: slideShow 12s infinite;
+    }
+
+    .slide {
+      width: 100%;
+      min-height: 360px;
+      padding: 30px;
+      display: flex;
+      align-items: end;
+      color: white;
+      font-size: 1.5rem;
+      font-weight: 800;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .slide:nth-child(1) { background: linear-gradient(rgba(21,128,61,0.45), rgba(21,128,61,0.45)), linear-gradient(135deg, #2563eb, #15803d); }
+    .slide:nth-child(2) { background: linear-gradient(rgba(37,99,235,0.45), rgba(37,99,235,0.45)), linear-gradient(135deg, #16a34a, #2563eb); }
+    .slide:nth-child(3) { background: linear-gradient(rgba(245,158,11,0.35), rgba(22,101,52,0.45)), linear-gradient(135deg, #15803d, #f59e0b); }
+
+    @keyframes slideShow {
+      0%, 28% { transform: translateX(0%); }
+      33%, 61% { transform: translateX(-33.3333%); }
+      66%, 94% { transform: translateX(-66.6666%); }
+      100% { transform: translateX(0%); }
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(15,23,42,0.1);
+      outline: none;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    textarea { min-height: 130px; resize: vertical; }
+
+    .map-box {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: white;
+      min-height: 420px;
+    }
+
+    .map-box iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      border: 0;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .social-links a {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: white;
+      font-weight: 800;
+    }
+
+    .footer {
+      padding: 40px 0 30px;
+      color: #cbd5e1;
+      border-top: 1px solid var(--border);
+      margin-top: 30px;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    }
+
+    .footer h3, .footer h4 {
+      color: white;
+      margin-top: 0;
+    }
+
+    .footer a { color: #e2e8f0; }
+    .footer p { color: #cbd5e1; }
+    .footer-bottom {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+      color: #cbd5e1;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, var(--primary-dark), var(--secondary));
+      color: white;
+      font-size: 0.92rem;
+    }
+
+    .topbar .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      color: var(--primary-dark);
+      border: 1px solid rgba(15,23,42,0.12);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 1000;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about,
+      .contact-wrap,
+      .two-col,
+      .admission-wrap,
+      .grid-3,
+      .grid-4,
+      .portfolio,
+      .stats,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu {
+        display: none;
+        position: absolute;
+        top: 76px;
+        right: 0;
+        left: 0;
+        flex-direction: column;
+        padding: 18px;
+        border-radius: 18px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .menu.show { display: flex; }
+      .menu-toggle { display: inline-block; }
+      .hero-poster { min-height: 320px; }
+      .slide { min-height: 260px; font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div>📞 7778842281</div>
+      <div>✉ mcp.shadiabad@gmail.com</div>
+      <div>📍 Shadiyabad, Gazipur</div>
+    </div>
+  </div>
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a href="#home" class="logo"><img src="Modern Children Logo.png" alt="Modern Children Public School Logo" /> <span>Modern Children Public School</span></a>
+      <nav class="menu" id="menu">
+        <a href="#home">Home</a>
+        <a href="#services">Why Us</a>
+        <a href="#about">About</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#classes">Classes</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#principal">Principal</a>
+        <a href="#admission">Admission</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">Admissions Open • Modern School Website</div>
+          <h1>Bright minds, strong values, and quality education for every child.</h1>
+          <p>
+            Welcome to <strong>Modern Children Public School, Shadiyabad Gazipur</strong>. We are committed to providing affordable, disciplined, and quality education in a caring environment where students learn with confidence and grow toward a bright future.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Contact Us</a>
+            <a class="btn btn-outline" href="#services">Why Choose Us</a>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <strong>English Medium</strong>
+              <span>Quality learning environment</span>
+            </div>
+            <div class="stat">
+              <strong>Caring Teachers</strong>
+              <span>Guidance for every student</span>
+            </div>
+            <div class="stat">
+              <strong>Affordable Education</strong>
+              <span>Better future at a fair fee</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-poster">
+            <div class="hero-poster-content">
+              <div class="pill" style="background: rgba(255,255,255,0.18); color: white; border-color: rgba(255,255,255,0.25);">Admission Open 2026-27</div>
+              <h3>Learn Today, Lead Tomorrow</h3>
+              <p>Affordable English medium education with discipline, care, and confidence building for every child.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>What makes our school special</h2>
+          <p>We focus on academic excellence, discipline, confidence building, and all-round development for students.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <h3>Qualified Teachers</h3>
+            <p>Dedicated teachers guide students with clear teaching methods and personal attention.</p>
+          </div>
+          <div class="card">
+            <h3>Safe Campus</h3>
+            <p>A caring and disciplined environment helps every child learn peacefully and confidently.</p>
+          </div>
+          <div class="card">
+            <h3>Affordable Fee</h3>
+            <p>Quality education is made accessible to families with a practical and parent-friendly fee structure.</p>
+          </div>
+          <div class="card">
+            <h3>Holistic Growth</h3>
+            <p>We support speaking skills, confidence, behavior, classroom learning, and personality development.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about">
+        <div class="card">
+          <div class="section-head" style="text-align:left; margin-bottom: 10px;">
+            <h2>About Our School</h2>
+            <p>Modern Children Public School is dedicated to nurturing young learners through quality teaching, discipline, and personal attention in a positive educational environment.</p>
+          </div>
+          <div class="about-list">
+            <div class="about-item">
+              <div class="icon">1</div>
+              <div>
+                <strong>Focused Learning</strong>
+                <div style="color: var(--muted);">We help children build strong basics in English, maths, general knowledge, and classroom understanding.</div>
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="icon">2</div>
+              <div>
+                <strong>Affordable Education</strong>
+                <div style="color: var(--muted);">Our aim is to deliver better education at a cost suitable for local families.</div>
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="icon">3</div>
+              <div>
+                <strong>Individual Attention</strong>
+                <div style="color: var(--muted);">Teachers support every child with care so that students improve steadily and confidently.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Why choose Modern Children Public School?</h3>
+          <p style="color: var(--muted);">We believe every child deserves a supportive environment, strong teaching, discipline, and encouragement to dream bigger. Our school works to create a foundation for success in academics and life.</p>
+          <div class="cta" style="margin-top: 22px;">
+            <h3 style="margin-top:0;">Admissions Open</h3>
+            <p style="color: var(--text);">Give your child the opportunity to learn, grow, and shine with confidence.</p>
+            <a class="btn" href="#contact">Enquire Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="facilities">
+      <div class="container">
+        <div class="section-head">
+          <h2>Our Facilities</h2>
+          <p>You can further customize these sections according to your real school facilities.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card"><h3>Smart Classes</h3><p>Interactive classroom learning for better understanding and student engagement.</p></div>
+          <div class="card"><h3>Library</h3><p>A reading-friendly environment that improves language, knowledge, and imagination.</p></div>
+          <div class="card"><h3>Playground</h3><p>Outdoor activities that support fitness, teamwork, and joyful learning.</p></div>
+          <div class="card"><h3>Computer Basics</h3><p>Early exposure to digital learning helps students stay ready for modern education.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="classes">
+      <div class="container two-col">
+        <div class="classes-box">
+          <h2 style="margin-top:0; color: var(--primary-dark);">Classes Offered</h2>
+          <p style="color: var(--muted);">Edit these according to the actual classes available in your school.</p>
+          <div style="margin-top: 16px;">
+            <span class="class-tag">Nursery</span>
+            <span class="class-tag">LKG</span>
+            <span class="class-tag">UKG</span>
+            <span class="class-tag">Class 1</span>
+            <span class="class-tag">Class 2</span>
+            <span class="class-tag">Class 3</span>
+            <span class="class-tag">Class 4</span>
+            <span class="class-tag">Class 5</span>
+            <span class="class-tag">Class 6</span>
+            <span class="class-tag">Class 7</span>
+            <span class="class-tag">Class 8</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Admission Highlights</h3>
+          <div class="list-stack">
+            <div class="about-item"><div class="icon">✓</div><div><strong>Simple Admission Process</strong><div style="color: var(--muted);">Easy enquiry and guidance for parents.</div></div></div>
+            <div class="about-item"><div class="icon">✓</div><div><strong>Friendly Environment</strong><div style="color: var(--muted);">A positive campus atmosphere for better student growth.</div></div></div>
+            <div class="about-item"><div class="icon">✓</div><div><strong>Parent Support</strong><div style="color: var(--muted);">Clear communication for school-related updates and admission information.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <h2>School Gallery</h2>
+          <p>You can replace these demo blocks with real school photos later.</p>
+        </div>
+        <div class="slider">
+          <div class="slides">
+            <div class="slide">Classroom Learning & Student Activities</div>
+            <div class="slide">Annual Function, Events & Celebrations</div>
+            <div class="slide">Sports, Discipline & All-Round Development</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="principal">
+      <div class="container two-col">
+        <div class="card">
+          <h2 style="margin-top:0;">Principal's Message</h2>
+          <p style="color: var(--muted);">Welcome to Modern Children Public School. Our mission is to provide quality education with discipline, values, and confidence so that every child can build a strong future. We believe in nurturing both academic excellence and character development in a caring environment.</p>
+          <p style="color: var(--muted); margin-top: 14px;">We warmly invite parents to join us in shaping a brighter tomorrow for their children.</p>
+          <p style="font-weight:700; color: var(--primary-dark); margin-top: 18px;">— Principal, Modern Children Public School</p>
+        </div>
+        <div class="card">
+          <h2 style="margin-top:0;">Our Core Values</h2>
+          <div class="list-stack">
+            <div class="about-item"><div class="icon">A</div><div><strong>Academic Excellence</strong><div style="color: var(--muted);">Strong basics and regular progress.</div></div></div>
+            <div class="about-item"><div class="icon">D</div><div><strong>Discipline</strong><div style="color: var(--muted);">Respectful behavior and responsible habits.</div></div></div>
+            <div class="about-item"><div class="icon">C</div><div><strong>Confidence</strong><div style="color: var(--muted);">Encouraging communication and personality growth.</div></div></div>
+            <div class="about-item"><div class="icon">V</div><div><strong>Values</strong><div style="color: var(--muted);">Moral learning and positive character building.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admission">
+      <div class="container admission-wrap">
+        <div class="card">
+          <h2 style="margin-top:0;">Online Admission Enquiry</h2>
+          <p style="color: var(--muted);">This form is ready in design. Later, you can connect it with Formspree or Netlify Forms for real submissions.</p>
+          <form onsubmit="handleAdmissionSubmit(event)">
+            <input type="text" placeholder="Student Name" required />
+            <input type="text" placeholder="Parent Name" required />
+            <input type="tel" placeholder="Mobile Number" required />
+            <select required>
+              <option value="">Select Class</option>
+              <option>Nursery</option>
+              <option>LKG</option>
+              <option>UKG</option>
+              <option>Class 1</option>
+              <option>Class 2</option>
+              <option>Class 3</option>
+              <option>Class 4</option>
+              <option>Class 5</option>
+              <option>Class 6</option>
+              <option>Class 7</option>
+              <option>Class 8</option>
+            </select>
+            <textarea placeholder="Write admission enquiry details" required></textarea>
+            <button class="btn" type="submit">Submit Admission Form</button>
+          </form>
+          <p id="admissionMsg" style="margin-top:14px; color:#15803d; font-weight:700;"></p>
+        </div>
+        <div class="map-box">
+          <iframe title="School Location Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Shadiyabad%20Gazipur&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <h2>Our school highlights</h2>
+          <p>This section can be used to show your classrooms, activities, facilities, achievements, and student development programs.</p>
+        </div>
+        <div class="portfolio">
+          <div class="project">
+            <small>Highlight 01</small>
+            <h3>Smart Learning</h3>
+            <p>Encouraging clear understanding, better speaking skills, and active classroom participation.</p>
+          </div>
+          <div class="project">
+            <small>Highlight 02</small>
+            <h3>Safe Environment</h3>
+            <p>A disciplined and caring atmosphere where children can study happily and confidently.</p>
+          </div>
+          <div class="project">
+            <small>Highlight 03</small>
+            <h3>Holistic Development</h3>
+            <p>We support academic growth along with confidence, behavior, and overall personality development.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-wrap">
+        <div class="card">
+          <h2 style="margin-top:0;">School Contact Information</h2>
+          <p style="color: var(--muted);">For admission inquiries, school information, or direct communication, reach us using the details below.</p>
+          <div class="contact-list">
+            <div class="about-item"><div class="icon">☎</div><div><strong>Phone</strong><div style="color: var(--muted);">+91 7778842281</div></div></div>
+            <div class="about-item"><div class="icon">✉</div><div><strong>Email</strong><div style="color: var(--muted);">mcp.shadiabad@gmail.com</div></div></div>
+            <div class="about-item"><div class="icon">⌂</div><div><strong>Address</strong><div style="color: var(--muted);">Shadiyabad, Gazipur, Uttar Pradesh, India</div></div></div>
+          </div>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">in</a>
+            <a href="https://wa.me/917778842281" target="_blank" aria-label="WhatsApp">W</a>
+            <a href="mailto:mcp.shadiabad@gmail.com" aria-label="Email">@</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0;">Quick Message Form</h2>
+          <p style="color: var(--muted);">Parents can use this form for admission-related enquiries. You can later connect it with a real form service.</p>
+          <form onsubmit="handleSubmit(event)">
+            <input type="text" placeholder="Your Name" required />
+            <input type="email" placeholder="Your Email" required />
+            <input type="text" placeholder="Class / Admission Query" required />
+            <textarea placeholder="Write your enquiry here" required></textarea>
+            <button class="btn" type="submit">Submit Enquiry</button>
+          </form>
+          <p id="formMsg" style="margin-top:14px; color:#15803d; font-weight:700;"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="whatsapp-float" href="https://wa.me/917778842281" target="_blank" aria-label="Chat on WhatsApp">W</a>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Modern Children Public School</h3>
+          <p>Affordable quality education with discipline, values, and confidence building for every child.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">in</a>
+            <a href="https://wa.me/917778842281" target="_blank" aria-label="WhatsApp">W</a>
+            <a href="mailto:mcp.shadiabad@gmail.com" aria-label="Email">@</a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <p><a href="#home">Home</a></p>
+          <p><a href="#about">About</a></p>
+          <p><a href="#classes">Classes</a></p>
+          <p><a href="#contact">Contact</a></p>
+        </div>
+        <div>
+          <h4>Important Links</h4>
+          <p><a href="#admission">Admission</a></p>
+          <p><a href="#facilities">Facilities</a></p>
+          <p><a href="#gallery">Gallery</a></p>
+          <p><a href="#principal">Principal Message</a></p>
+        </div>
+        <div>
+          <h4>Contact Us</h4>
+          <p>📞 7778842281</p>
+          <p>✉ mcp.shadiabad@gmail.com</p>
+          <p>📍 Shadiyabad, Gazipur</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© <span id="year"></span> Modern Children Public School, Shadiyabad Gazipur. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const menu = document.getElementById('menu');
+    const menuToggle = document.getElementById('menuToggle');
+    const year = document.getElementById('year');
+    const formMsg = document.getElementById('formMsg');
+
+    menuToggle.addEventListener('click', () => {
+      menu.classList.toggle('show');
+    });
+
+    document.querySelectorAll('.menu a').forEach(link => {
+      link.addEventListener('click', () => menu.classList.remove('show'));
+    });
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      formMsg.textContent = 'Thank you for contacting Modern Children Public School. We will get back to you soon.';
+      event.target.reset();
+    }
+
+    function handleAdmissionSubmit(event) {
+      event.preventDefault();
+      const admissionMsg = document.getElementById('admissionMsg');
+      admissionMsg.textContent = 'Admission enquiry submitted successfully. We will contact you soon.';
+      event.target.reset();
+    }
+
+    year.textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
